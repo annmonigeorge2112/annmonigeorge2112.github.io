@@ -1,0 +1,280 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-serif: "Space Grotesk", ui-serif, Georgia, Cambria, sans-serif;
+
+  --color-brand-green: #00df89;
+  --color-brand-red: #ff3b30;
+  --color-brand-bg: #050505;
+  --color-brand-surface: #111111;
+  --color-brand-surface-dim: rgba(255, 255, 255, 0.03);
+  --color-brand-border: rgba(255, 255, 255, 0.1);
+}
+
+body {
+  background-color: var(--color-brand-bg);
+  color: white;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom scrollbar for a sleek look */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-brand-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+/* 3D Flip System */
+.flip-card {
+  perspective: 1500px;
+}
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  text-align: left;
+  transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-style: preserve-3d;
+}
+.flip-card.flipped .flip-card-inner {
+  transform: rotateY(180deg);
+}
+.flip-card-front, .flip-card-back {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+.flip-card-back {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: rotateY(180deg);
+  z-index: 10;
+}
+
+/* Atmospheric Leadership Specimen Styles */
+@keyframes float1 {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-12px) rotate(1deg); }
+}
+@keyframes float2 {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-18px) rotate(-1deg); }
+}
+@keyframes float3 {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-8px) rotate(0.5deg); }
+}
+
+.animate-float-1 {
+  animation: float1 7s ease-in-out infinite;
+}
+.animate-float-2 {
+  animation: float2 9s ease-in-out infinite;
+}
+.animate-float-3 {
+  animation: float3 8s ease-in-out infinite;
+}
+
+.specimen-bubble {
+  backdrop-filter: blur(12px) saturate(130%);
+  background: rgba(0, 223, 137, 0.02);
+  border: 1px solid rgba(0, 223, 137, 0.12);
+  border-radius: 50%;
+  transition: all 0.5s cubic-bezier(0.25, 1, 0.33, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.specimen-bubble:hover {
+  transform: scale(1.06) translateY(-4px);
+  border-color: rgba(0, 223, 137, 0.7);
+  box-shadow: 0 0 45px rgba(0, 223, 137, 0.18), 0 0 30px rgba(255, 59, 48, 0.05);
+  background: rgba(0, 223, 137, 0.06);
+}
+
+.sparkle {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  animation: sparkle-anim 0.6s ease-out forwards;
+}
+
+.sparkle-emerald {
+  background: #00df89;
+  box-shadow: 0 0 6px rgba(0, 223, 137, 0.82);
+}
+
+.sparkle-burgundy {
+  background: #ff3b30;
+  box-shadow: 0 0 6px rgba(255, 59, 48, 0.82);
+}
+
+@keyframes sparkle-anim {
+  0% { transform: scale(0); opacity: 1; }
+  100% { transform: scale(2); opacity: 0; }
+}
+
+.editorial-line {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(to right, rgba(0, 223, 137, 0.1), rgba(255, 59, 48, 0.15), rgba(0, 223, 137, 0.1));
+}
+
+.atmospheric-aura {
+  background: radial-gradient(circle at 15% 25%, rgba(16, 185, 129, 0.08) 0%, transparent 45%),
+              radial-gradient(circle at 85% 75%, rgba(69, 10, 10, 0.14) 0%, transparent 50%),
+              radial-gradient(circle at 50% 50%, rgba(5, 150, 105, 0.05) 0%, transparent 60%);
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Luxury brand paper/linen grain texture overlay inspired by Le Thé Vert Menthe */
+.atmospheric-aura::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.035; /* ultra-subtle tactile grain */
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+
+/* Thin vertical pinstripe lines simulating luxury grid backing */
+.atmospheric-aura::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.02;
+  pointer-events: none;
+  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.1) 1px, transparent 1px),
+                    linear-gradient(to bottom, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+.comet-particle {
+  position: fixed;
+  pointer-events: none;
+  z-index: 99990;
+  height: 2px;
+  border-radius: 1px;
+  transform-origin: left center;
+  transition: opacity 0.4s ease, width 0.4s ease;
+}
+
+/* Hide printable CV container on screen */
+.print-cv-container {
+  display: none !important;
+}
+
+/* Print styles for vector-crisp PDF export */
+@media print {
+  /* Prevent browser screen properties from forcing single-page truncation or blank offsets */
+  html, body, #root {
+    display: block !important;
+    position: static !important;
+    overflow: visible !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: white !important;
+    background-color: white !important;
+    background-image: none !important;
+    color: black !important;
+  }
+
+  /* Forcefully hide all interface elements during print except the printable container to prevent blank pages */
+  .no-print,
+  #root > *:not(.print-cv-container),
+  body > *:not(#root) {
+    display: none !important;
+    visibility: hidden !important;
+    height: 0 !important;
+    width: 0 !important;
+    overflow: hidden !important;
+    opacity: 0 !important;
+    position: absolute !important;
+    pointer-events: none !important;
+  }
+
+  /* Render printable container cleanly and let it flow across multiple pages */
+  .print-cv-container {
+    display: block !important;
+    visibility: visible !important;
+    position: static !important;
+    background: white !important;
+    color: black !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+    height: auto !important;
+  }
+  
+  @page {
+    size: A4;
+    margin: 1.4cm 1.4cm 1.4cm 1.4cm;
+  }
+  
+  .print-avoid-break {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  .print-page-break {
+    page-break-before: always !important;
+    break-before: page !important;
+  }
+  
+  .print-text-dark {
+    color: #111111 !important;
+  }
+  
+  .print-text-muted {
+    color: #555555 !important;
+  }
+
+  .print-border-light {
+    border-color: #dddddd !important;
+  }
+  
+  /* Override styles statically for physical paper/PDF output */
+  p, h1, h2, h3, h4, span, div, li, td, th {
+    color: black !important;
+    text-shadow: none !important;
+    box-shadow: none !important;
+  }
+  
+  a {
+    color: #0366d6 !important;
+    text-decoration: underline !important;
+  }
+}
+
+
